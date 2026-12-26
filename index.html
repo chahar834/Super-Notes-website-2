@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPER NOTES | Study Smart</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #17233c;
+}
+
+header {
+  background: #101d36;
+  color: white;
+  padding: 22px 8%;
+}
+
+header h1 {
+  font-size: 30px;
+}
+
+header p {
+  color: #cbd5e1;
+  margin-top: 5px;
+}
+
+nav {
+  background: #1d3154;
+  padding: 13px 8%;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 22px;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 15px;
+  background: linear-gradient(120deg,#1d4ed8,#4338ca);
+  color: white;
+}
+
+.hero h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  margin-bottom: 22px;
+}
+
+.search-box {
+  width: 90%;
+  max-width: 500px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 18px;
+}
+
+h2.section-title {
+  margin-bottom: 20px;
+  color: #17233c;
+}
+
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  color: #1d4ed8;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin: 5px 4px 5px 0;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+.subject-btn {
+  background: #172b4d;
+}
+
+.chapter-btn {
+  background: #0f766e;
+}
+
+#content-area {
+  margin-top: 30px;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000010;
+  min-height: 100px;
+}
+
+#content-area h2,
+#content-area h3 {
+  margin-bottom: 15px;
+}
+
+#content-area p {
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+#content-area li {
+  margin: 10px 0 10px 22px;
+}
+
+.question {
+  padding: 15px;
+  margin: 15px 0;
+  background: #f5f7fb;
+  border-radius: 8px;
+}
+
+.question p {
+  font-weight: bold;
+}
+
+.question label {
+  display: block;
+  margin: 9px 0;
+  cursor: pointer;
+}
+
+#quiz-result {
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+footer {
+  background: #101d36;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 40px;
+}
+
+footer p {
+  margin: 8px;
+  color: #cbd5e1;
+}
+
+@media(max-width:600px) {
+  header, nav {
+    padding: 18px;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 5px 10px 5px 0;
+  }
+
+  .hero h2 {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>SUPER NOTES</h1>
+  <p>Study Smart | Learn Better | Score Higher</p>
+</header>
+
+<nav>
+  <a href="#" onclick="goHome()">Home</a>
+  <a href="#classes">Classes</a>
+  <a href="#content-area">Study Material</a>
+</nav>
+
+<section class="hero">
+  <h2>Welcome to SUPER NOTES</h2>
+  <p>Your learning journey starts here!</p>
+  <input
+    class="search-box"
+    id="search"
+    type="text"
+    placeholder="Search subjects or chapters..."
+    oninput="searchItems()"
+  >
+</section>
+
+<div class="container" id="classes">
+
+  <h2 class="section-title">Choose Your Class</h2>
+
+  <div class="class-grid">
+
+    <div class="card">
+      <h3>Class 9</h3>
+      <p>Study notes, chapters and practice.</p>
+      <button onclick="openClass(9)">Explore Class 9</button>
+    </div>
+
+    <div class="card">
+      <h3>Class 10</h3>
+      <p>Study notes, chapters and MCQ quizzes.</p>
+      <button onclick="openClass(10)">Explore Class 10</button>
+    </div>
+
+  </div>
+
+  <div id="content-area">
+    <h2>Start Learning!</h2>
+    <p>Select your class to explore subjects and chapters.</p>
+  </div>
+
+</div>
+
+<footer>
+  <h2>SUPER NOTES</h2>
+  <p>Learn Today, Lead Tomorrow.</p>
+  <p>Founder &amp; Owner: Manvendra Chahar</p>
+  <p>© 2026 SUPER NOTES. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+let selectedClass = 10;
+
+const studyData = {
+  9: {
+    "Mathematics": [
+      "Number Systems",
+      "Polynomials",
+      "Coordinate Geometry",
+      "Linear Equations in Two Variables"
+    ],
+    "Science": [
+      "Matter in Our Surroundings",
+      "Is Matter Around Us Pure",
+      "Atoms and Molecules",
+      "Structure of the Atom"
+    ],
+    "Social Science": [
+      "The French Revolution",
+      "Socialism in Europe",
+      "India - Size and Location",
+      "What is Democracy?"
+    ],
+    "English": [
+      "The Fun They Had",
+      "The Sound of Music",
+      "The Little Girl"
+    ],
+    "Hindi": [
+      "दो बैलों की कथा",
+      "ल्हासा की ओर",
+      "उपभोक्तावाद की संस्कृति"
+    ]
+  },
+
+  10: {
+    "Mathematics": [
+      "Real Numbers",
+      "Polynomials",
+      "Pair of Linear Equations",
+      "Quadratic Equations",
+      "Arithmetic Progressions"
+    ],
+    "Science": [
+      "Chemical Reactions and Equations",
+      "Acids, Bases and Salts",
+      "Metals and Non-metals",
+      "Carbon and Its Compounds",
+      "Life Processes"
+    ],
+    "Social Science": [
+      "The Rise of Nationalism in Europe",
+      "Nationalism in India",
+      "Resources and Development",
+      "Forest and Wildlife Resources",
+      "Development",
+      "Sectors of the Indian Economy"
+    ],
+    "English": [
+      "A Letter to God",
+      "Nelson Mandela",
+      "Two Stories About Flying",
+      "From the Diary of Anne Frank"
+    ],
+    "Hindi": [
+      "सूरदास",
+      "राम-लक्ष्मण-परशुराम संवाद",
+      "नेताजी का चश्मा",
+      "बालगोबिन भगत"
+    ]
+  }
+};
+
+function goHome() {
+  document.getElementById("content-area").innerHTML =
+    "<h2>Welcome to SUPER NOTES!</h2><p>Select your class to start learning.</p>";
+
+  document.getElementById("search").value = "";
+}
+
+function openClass(classNumber) {
+  selectedClass = classNumber;
+
+  let html = "<h2>Class " + classNumber + " Subjects</h2>";
+  html += "<p>Select a subject to see its chapters.</p>";
+
+  Object.keys(studyData[classNumber]).forEach(subject => {
+    html += `<button class="subject-btn"
+      onclick="openSubject('${subject}')">${subject}</button>`;
+  });
+
+  document.getElementById("content-area").innerHTML = html;
+}
+
+function openSubject(subject) {
+  let chapters = studyData[selectedClass][subject];
+
+  let html = `<h2>Class ${selectedClass} - ${subject}</h2>`;
+  html += "<h3>Choose a Chapter</h3>";
+
+  chapters.forEach((chapter,index) => {
+    html += `<button class="chapter-btn"
+      onclick="openChapter('${subject}',${index})">
+      Chapter ${index+1}: ${chapter}
+    </button>`;
+  });
+
+  document.getElementById("content-area").innerHTML = html;
+}
+
+function openChapter(subject,index) {
+  const chapter = studyData[selectedClass][subject][index];
+
+  let html = `<h2>${chapter}</h2>`;
+
+  if (
+    selectedClass === 10 &&
+    subject === "Science" &&
+    index === 0
+  ) {
+    html += `
+      <h3>Chapter Notes</h3>
+
+      <p><b>Chemical Reaction:</b> A process in which one or more substances change into new substances.</p>
+
+      <p><b>Reactants:</b> Substances that take part in a chemical reaction.</p>
+
+      <p><b>Products:</b> New substances formed during a chemical reaction.</p>
+
+      <p><b>Balanced Chemical Equation:</b> An equation in which the number of atoms of each element is equal on both sides.</p>
+
+      <h3>Types of Chemical Reactions</h3>
+
+      <ul>
+        <li>Combination Reaction</li>
+        <li>Decomposition Reaction</li>
+        <li>Displacement Reaction</li>
+        <li>Double Displacement Reaction</li>
+        <li>Oxidation and Reduction</li>
+      </ul>
+
+      <h3>Important Example</h3>
+
+      <p>2Mg + O₂ → 2MgO</p>
+
+      <h3>Practice Test</h3>
+      <p>Test your knowledge with 10 MCQ questions.</p>
+
+      <button onclick="startQuiz()">Start MCQ Quiz</button>
+    `;
+  } else {
+    html += `
+      <h3>Study Material</h3>
+      <p>Notes for this chapter will be added soon.</p>
+      <p>Keep learning with SUPER NOTES!</p>
+    `;
+  }
+
+  document.getElementById("content-area").innerHTML = html;
+}
+
+function searchItems() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  if (!query) {
+    document.getElementById("content-area").innerHTML =
+      "<h2>Start Learning!</h2><p>Select your class to explore subjects and chapters.</p>";
+    return;
+  }
+
+  let html = "<h2>Search Results</h2>";
+  let found = false;
+
+  Object.keys(studyData).forEach(classNumber => {
+    Object.keys(studyData[classNumber]).forEach(subject => {
+
+      if (subject.toLowerCase().includes(query)) {
+        html += `<p>Class ${classNumber}: <b>${subject}</b></p>
+        <button onclick="openClass(${classNumber})">Open Subject</button>`;
+        found = true;
+      }
+
+      studyData[classNumber][subject].forEach((chapter,index) => {
+        if (chapter.toLowerCase().includes(query)) {
+          html += `<p>Class ${classNumber} - ${subject}: ${chapter}</p>
+          <button onclick="selectedClass=${classNumber};openChapter('${subject}',${index})">Open Chapter</button>`;
+          found = true;
+        }
+      });
+    });
+  });
+
+  if (!found) {
+    html += "<p>No results found.</p>";
+  }
+
+  document.getElementById("content-area").innerHTML = html;
+}
+
+const quizQuestions = [
+  {
+    question: "What is a chemical reaction?",
+    options: [
+      "Formation of new substances",
+      "Only change in size",
+      "Only change in shape",
+      "No change"
+    ],
+    answer: 0
+  },
+  {
+    question: "What is the chemical formula of water?",
+    options: ["CO2", "H2O", "O2", "NaCl"],
+    answer: 1
+  },
+  {
+    question: "Which gas is released when metals react with acids?",
+    options: ["Oxygen", "Nitrogen", "Hydrogen", "Carbon dioxide"],
+    answer: 2
+  },
+  {
+    question: "Rusting is an example of:",
+    options: ["Oxidation", "Reduction", "Neutralisation", "None"],
+    answer: 0
+  },
+  {
+    question: "What is the colour of copper sulphate solution?",
+    options: ["Blue", "Red", "Green", "Yellow"],
+    answer: 0
+  },
+  {
+    question: "Which symbol represents oxygen?",
+    options: ["H", "O", "N", "C"],
+    answer: 1
+  },
+  {
+    question: "A balanced equation has:",
+    options: [
+      "Equal atoms on both sides",
+      "More atoms on left",
+      "More atoms on right",
+      "No atoms"
+    ],
+    answer: 0
+  },
+  {
+    question: "Which reaction involves breakdown of a compound?",
+    options: [
+      "Combination",
+      "Displacement",
+      "Decomposition",
+      "Neutralisation"
+    ],
+    answer: 2
+  },
+  {
+    question: "What is the formula of carbon dioxide?",
+    options: ["CO2", "H2O", "O2", "H2"],
+    answer: 0
+  },
+  {
+    question: "Which of these is a sign of a chemical reaction?",
+    options: [
+      "Change in colour",
+      "Change in state",
+      "Gas formation",
+      "All of these"
+    ],
+    answer: 3
+  }
+];
+
+function startQuiz() {
+  let html = "<h2>SUPER NOTES MCQ QUIZ</h2>";
+  html += "<p>Choose the correct answer for each question.</p>";
+
+  quizQuestions.forEach((q,i) => {
+    html += `<div class="question">
+      <p>Q${i+1}. ${q.question}</p>`;
+
+    q.options.forEach((option,j) => {
+      html += `<label>
+        <input type="radio" name="q${i}" value="${j}">
+        ${option}
+      </label>`;
+    });
+
+    html += "</div>";
+  });
+
+  html += `
+    <button onclick="checkQuiz()">Submit Answers</button>
+    <div id="quiz-result"></div>
+  `;
+
+  document.getElementById("content-area").innerHTML = html;
+}
+
+function checkQuiz() {
+  let score = 0;
+  let review = "";
+
+  quizQuestions.forEach((q,i) => {
+    const selected = document.querySelector(
+      'input[name="q'+i+'"]:checked'
+    );
+
+    if (selected && Number(selected.value) === q.answer) {
+      score++;
+
+      review += `<p style="color:green">
+        Question ${i+1}: Correct!
+      </p>`;
+    } else {
+      review += `<p style="color:red">
+        Question ${i+1}: Incorrect.
+        Correct answer: ${q.options[q.answer]}
+      </p>`;
+    }
+  });
+
+  document.getElementById("quiz-result").innerHTML = `
+    <h2>Your Score: ${score}/10</h2>
+    <h3>Answer Review</h3>
+    ${review}
+    <button onclick="startQuiz()">Retake Quiz</button>
+  `;
+}
+
+</script>
+
+</body>
+</html>
